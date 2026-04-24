@@ -72,3 +72,135 @@ class persona:
 ## representacion de RAM del objeto creado
 
 ![alt text](image.png)
+
+## composicion
+
+- consiste en la creacion de nuevas clases a partir de otra clases ya existentes que actuan como elementos compositores de la nueva.
+- las clases existentes seran atributos de la nueva clase 
+
+### ejemplo
+
+- una cordenada en dos dimenciones esta compueta por dos valores, el valor en el eje de las x y el valor en el eje de las y. esto podria ser una clase
+
+- un cuadro esta compuesto por 4 cordenadas que son los cuatro vertices. esto podria ser una clse que esta compuesta por cuatro clsese del objeto coordenada.
+
+### codigo python
+```python
+
+class coordenada:
+    # metodo constuctor 
+    det _init_(self, x, y):
+        self.x = x
+        self.y = y
+
+    def mostrarcoordenada(self):
+        print("(",self.x,",",self.y, ")")
+
+class cuadrado:
+    # metodo constructor 
+    def _init_(self, v1, v2, v3, v4):
+        self.v1 = v1
+        self.v2 = v2
+        self.v3 = v3
+        self.v4 = v4
+
+    def mostrarvertices(self):
+        print("el cuaadrado esta  compuesto por los siguientes vertices: ")
+        self.v1.mostrarcoordenadas() 
+        self.v2.mostrarcoordenadas() 
+        self.v3.mostrarcoordenadas() 
+        self.v4.mostrarcoordenadas()
+```
+
+### reprsentacion grafica del objeto
+
+![alt text](<WhatsApp Image 2026-04-24 at 6.47.44 AM.jpeg>)
+
+
+## Encapsulacion
+
+- uno de los objetivos que tiene la POO es proteger los datos de acceso o uses no controlados, y esto es lo que se conocecomo **encapsulacion**
+- los datos (atributos) que componen una clase pueden ser de dos tipos
+    - **publicos:** los datos son accesibles sin control, es decir, los datos pueden ser usados sin ningun tipo de mecanismo que proteja ente usos no recomendados o indebidos.
+    - **privados:** los datos no pueden ser accedidos sin control y para acceder a ellos se debera implementar un metodo que acceda a ellos. de esta manera, los datos unicamente seran accedidos directamente por la propia clase. 
+- la encapsulacion tambien puede realizarse sobre los metodos.
+-la definicion de atributos privados se realiza incluyendo los caracteres "__" (dos guiones bajos) entre la palabra **self** y el nombre de atributo
+
+### Ejemplo 
+
+### Codigo python
+```Python
+class Coordenada:
+    # Metodo constructor
+    def __init__(self, X, Y):
+        self.__X = X
+        self.__Y = Y
+
+    # metodos de acceso
+    def getX(self):
+        return self.__X
+    
+    def setX(self, X):
+        self.__X = X
+
+    def getY(self):
+        return self.__Y
+
+    def setY(self, Y):
+        self.__Y = Y
+
+
+
+    def mostrarCoordenada(self):
+        print("(", self.__x,"," ,self.__y,")")
+
+class Cuadrado:
+    def __init__(self, v1, v2, v3, v4):
+        self.v1 = v1
+        self.v2 = v2
+        self.v3 = v3
+        self.v4 = v4
+
+    def mostrarVertices(self)
+        print("el cuadrado esta compuesto por lo  siguientes vertices:")
+        self.v1.mostrarCoordenadas()
+        self.v2.mostrarCoordenadas()
+        self.v3.mostrarCoordenadas()
+        self.v4.mostrarCoordenadas()
+
+
+## Herencia
+- Permite la reutilización de código.
+- Consiste en la definición de una clase utilizando como base una clase ya existente.
+
+- La nueva clase derivada tendrá todas las caracteristicas de la clase base y ampliará el concepto de esta, es decir, tendrá todos los atributos y métodos de la clase base.
+
+- Significa que entre dos clases existe una relación del tipo "es un".
+
+- La herencia en Python se especifica de la siguiente manera: ```class NombreClase(ClaseBase):```
+
+# Ejemplo:
+    - Pensemos en una persona como una clase, la persona tendría una serie de atributos como pueden ser el nombre, los apellidos, la edad, etc.  Esas características de una persona serían compartidas por todas aquellas clases hijas como pueden ser alumno y profesor.  Es decir, alumno y profesor heredarían las propiedades de la clase persona y tendrían sus propias propiedades, diferentes entre ellas, como por ejemplo el curso en el que está el alumno y el horario de tutorias del profesor.
+
+    - Clase base: Persona
+        - Atributos:
+            - Nombre
+            - Apellidos
+            - Edad
+
+    - Clase derivada: Alumno
+        - Atributos:
+            - Curso
+            - Asignaturas
+    
+    - Clase derivada: Profesor
+        - Atributos:
+            - Antigüedad
+            - Tutorias
+            - Teléfono
+
+
+
+
+
+
